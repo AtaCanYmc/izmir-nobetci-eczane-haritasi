@@ -1,213 +1,134 @@
 <div align="center">
-  <img src="public/web-app-manifest-192x192.png" alt="İzmir Nöbetçi Eczane Haritası Logo" width="100" height="100" />
+  <img src="public/web-app-manifest-192x192.png" alt="" width="88" height="88" />
 
-  # İzmir Nöbetçi Eczane Haritası
+  <h1>İzmir Nöbetçi Eczane Haritası</h1>
 
-  **İzmir genelindeki nöbetçi eczaneleri ilçe idari sınırlarına bağlı kalmaksızın kullanıcı konumuna göre harita üzerinde sunan Progressive Web App (PWA).**
+  <p>İzmir'deki nöbetçi eczaneleri ilçe seçtirmeden tek haritada gösteren açık kaynak web uygulaması.</p>
 
-  <p align="center">
-    <a href="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/actions/workflows/ci.yml"><img src="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-    <a href="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/actions/workflows/deploy.yml"><img src="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/actions/workflows/deploy.yml/badge.svg" alt="Deploy Status" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License" /></a>
-    <img src="https://img.shields.io/badge/React-19-blue.svg?logo=react" alt="React 19" />
-    <img src="https://img.shields.io/badge/TypeScript-5.9-blue.svg?logo=typescript" alt="TypeScript 5.9" />
-    <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4.svg?logo=tailwindcss" alt="Tailwind CSS v4" />
-    <img src="https://img.shields.io/badge/PWA-Ready-orange.svg" alt="PWA Ready" />
+  <p>
+    <a href="https://izmirharitalari.atacanymc.com.tr/"><b>Haritayı aç</b></a> |
+    <a href="docs/README.md"><b>Belgeler</b></a> |
+    <a href="CONTRIBUTING.md"><b>Katkıda bulun</b></a>
   </p>
+
+  <p>
+    <a href="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/actions/workflows/ci.yml"><img src="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI durumu" /></a>
+    <a href="https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/releases"><img src="https://img.shields.io/github/v/release/AtaCanYmc/izmir-nobetci-eczane-haritasi?label=s%C3%BCr%C3%BCm" alt="Son sürüm" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-Apache_2.0-blue.svg" alt="Apache 2.0 lisansı" /></a>
+  </p>
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/harita-koyu.webp" />
+    <img src="docs/images/harita-acik.webp" alt="Solda aranabilir nöbetçi eczane listesi, sağda eczanelerin işaretlendiği İzmir haritası" width="900" />
+  </picture>
 </div>
 
----
+## Genel bakış
 
-<p align="center">
-  <img src="docs/images/eczane_detail.png" alt="Harita Arayüzü ve Eczane Detay Kartı" width="800" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-</p>
+> [!NOTE]
+> `izmirnobetcieczaneharitasi.live` alan adı 9 Şubat 2027'de kapanacak. Güncel adres [izmirharitalari.atacanymc.com.tr](https://izmirharitalari.atacanymc.com.tr/).
+
+İlçe bazlı nöbetçi listeleri, ilçe sınırına yakın yaşayanlara en yakın eczaneyi göstermeyebilir. Bayraklı ile Bornova ya da Karşıyaka ile Çiğli arasında oturan biri için doğru seçenek çoğu zaman komşu ilçededir.
+
+Bu uygulama, İzmir Büyükşehir Belediyesi'nin açık veri servisindeki tüm nöbetçi eczaneleri aynı haritaya yerleştirir. Konum izni verirseniz harita bulunduğunuz yere odaklanır.
+
+> [!IMPORTANT]
+> Bu proje resmi bir kurum uygulaması değildir. Yola çıkmadan önce eczaneyi arayıp nöbetçi olduğunu doğrulayın.
 
 ## İçindekiler
 
-- [Genel Bakış](#genel-bakış)
-- [Sistem Mimarisi](#sistem-mimarisi)
-- [Temel Yetenekler](#temel-yetenekler)
-- [Kurulum ve Hızlı Başlangıç](#kurulum-ve-hızlı-başlangıç)
-- [Proje Dizin Yapısı](#proje-dizin-yapısı)
-- [SDK Entegrasyonu](#sdk-entegrasyonu)
-- [Teknik SSS](#teknik-sss)
-- [Katkıda Bulunma ve Yönetişim](#katkıda-bulunma-ve-yönetişim)
+- [Özellikler](#özellikler)
+- [Hızlı başlangıç](#hızlı-başlangıç)
+- [Nasıl çalışır](#nasıl-çalışır)
+- [Gizlilik](#gizlilik)
+- [Bilinen sınırlar](#bilinen-sınırlar)
+- [Belgeler](#belgeler)
+- [Katkı ve destek](#katkı-ve-destek)
 - [Lisans](#lisans)
 
----
+## Özellikler
 
-## Genel Bakış
-
-Geleneksel nöbetçi eczane listeleri kullanıcıyı belirli bir ilçe seçmeye zorlar. Bayraklı ve Bornova veya Karşıyaka ve Çiğli gibi idari sınırların iç içe geçtiği bölgelerde ilçe bazlı sorgular kullanıcıya en yakın eczaneyi göstermeyebilir.
-
-Bu proje, İzmir Büyükşehir Belediyesi Açık Veri Portalı üzerinde yayımlanan nöbetçi eczane veri akışını `izmir-open-data-js` SDK'sı üzerinden alır. Tüm nöbetçi eczaneleri tek bir koordinat düzleminde birleştirir. Kullanıcı konumuna göre en yakın sağlık noktalarına doğrudan erişim sağlar.
-
-Canlı Sürüm: [izmirnobetcieczaneharitasi.live](https://izmirnobetcieczaneharitasi.live)
-
----
-
-## Sistem Mimarisi
-
-Uygulama istemci tarafında çalışan tek sayfalık bir web uygulamasıdır. Veri akışı ve durum yönetimi aşağıdaki katmanlar üzerinden yürütülür:
-
-```mermaid
-flowchart TD
-    User["Kullanıcı / Tarayıcı"] -->|"Coğrafi Konum API"| Client["React 19 + Leaflet Arayüzü"]
-    Client -->|"useQuery (15 dk önbellek)"| QueryLayer["TanStack Query Önbellek Katmanı"]
-    QueryLayer -->|"API İstemi"| SDK["izmir-open-data-js SDK"]
-    SDK -->|"HTTPS JSONP / REST"| IBB["İzmir BŞB Açık Veri Portalı (data.izmir.bel.tr)"]
-    IBB -.->|"Nöbetçi Eczane Veri Kümesi"| SDK
-    SDK -.->|"Tiplendirilmiş Eczane[]"| QueryLayer
-    QueryLayer -->|"Harita Marker & Liste Çizimi"| Client
-```
-
----
-
-## Temel Yetenekler
-
-- **Konum Odaklı Harita:** Leaflet ve React-Leaflet motoru ile kullanıcının mevcut konumunu tespit eder ve çevresindeki nöbetçi eczaneleri mesafeye göre listeler.
-- **Akıllı Önbellek Yönetimi:** TanStack Query ile eczane verileri 15 dakika boyunca istemci belleğinde tutulur. Gereksiz ağ istekleri önlenir.
-- **Dinamik Harita Temaları:** Harita katmanı açık ve karanlık mod ile senkronize çalışır. Varsayılan olarak API anahtarı gerektirmeyen OpenStreetMap kullanılır; isteğe bağlı olarak CARTO API anahtarı (`VITE_CARTO_API_KEY`) ile CARTO Voyager ve Dark Matter katmanları da etkinleştirilebilir.
-- **Çoklu Dışa Aktarım (Export):** Aktif harita alanını PNG görseli olarak kaydedebilir; nöbetçi eczane listesini JSON, CSV, GeoJSON veya bağımsız çalışan statik HTML formatında indirebilirsiniz.
-- **Progressive Web App (PWA):** Servis işçisi (Service Worker) altyapısı sayesinde mobil ve masaüstü tarayıcılarda ana ekrana yüklenebilir ve uygulama gibi çalışır.
+| Özellik | Davranış |
+| :--- | :--- |
+| Harita | Bütün nöbetçi eczaneler tek katmanda gösterilir. Seçilen eczane listede ve haritada birlikte vurgulanır. |
+| Arama | Ad ve bölgeye göre süzer. Türkçe büyük ve küçük harfleri eşleştirir: `çiğli`, `ÇİĞLİ` kaydını bulur. |
+| Telefon ve konum | Eczaneyi telefonla arar veya konumunu Google Haritalar'da açar. |
+| Dışa aktarma | Haritayı PNG, listeyi JSON, CSV, GeoJSON veya HTML olarak indirir. |
+| Tema | Sistem tercihini izler. Elle yapılan seçim tarayıcıda saklanır. |
+| Kurulum | Destekleyen tarayıcılarda ana ekrana eklenir (PWA). |
 
 <p align="center">
-  <img src="docs/images/pwa_web_screens.jpg" alt="Masaüstü ve Mobil Arayüz Ekranları" width="800" style="border-radius: 12px;">
+  <img src="docs/images/eczane-detay.webp" alt="Seçilen eczanenin haritadaki yeri, adresi, telefonu ve Ara ile Haritada aç düğmeleri" width="620" />
+  <img src="docs/images/mobil-liste.webp" alt="Telefonda nöbetçi eczane listesi" width="180" />
 </p>
 
----
+## Hızlı başlangıç
 
-## Kurulum ve Hızlı Başlangıç
+Node.js 22.12 veya üstü gerekir. API anahtarı gerekmez.
 
-### Gereksinimler
-- Node.js 20.x veya daha güncel sürüm
-- npm 10.x veya daha güncel sürüm
-
-### Adımlar
-
-1. Depoyu yerel makinenize klonlayın:
-   ```bash
-   git clone https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi.git
-   cd izmir-nobetci-eczane-haritasi
-   ```
-
-2. Bağımlılıkları yükleyin:
-   ```bash
-   npm install
-   ```
-   *Not: Depoda yer alan `.npmrc` yapılandırması bağımlılık çözümleme uyarılarını otomatik olarak yönetir.*
-
-3. (İsteğe Bağlı) Ortam değişkenlerini yapılandırın:
-   ```bash
-   cp .env.example .env
-   ```
-
-4. Geliştirme sunucusunu başlatın:
-   ```bash
-   npm run dev
-   ```
-   Yerel adres: `http://localhost:5173`
-
-5. Üretim paketi derleme ve doğrulama:
-   ```bash
-   npm run type-check
-   npm run build
-   ```
-
-### Ortam Değişkenleri
-
-| Değişken | Tür | Varsayılan | Zorunlu | Açıklama |
-| :--- | :--- | :--- | :---: | :--- |
-| `VITE_CARTO_API_KEY` | String | *(Boş)* | Hayır | CARTO Basemaps API anahtarı. Boş bırakıldığında harita doğrudan açık kaynak OpenStreetMap katmanını kullanır. |
-
----
-
-## Proje Dizin Yapısı
-
-```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/          # Hata ve öneri formları
-│   ├── PULL_REQUEST_TEMPLATE/   # PR doğrulama şablonu
-│   └── workflows/
-│       ├── ci.yml               # Otomatik tip ve link denetimi
-│       ├── deploy.yml           # GitHub Pages yayınlama hattı
-│       └── release-please.yml   # Otomatik sürüm ve changelog yayını
-├── docs/
-│   └── images/                  # Belgelendirme ekran görüntüleri
-├── public/                      # Web manifest ve statik PWA varlıkları
-├── src/
-│   ├── assets/                  # Logo ve vektörel kaynaklar
-│   ├── components/              # Yeniden kullanılabilir arayüz parçaları
-│   │   ├── footer/              # Alt bilgi bileşeni
-│   │   └── map/                 # Leaflet harita katmanları ve marker kontrolleri
-│   ├── contexts/                # Tema durum sağlayıcısı (ThemeContext)
-│   ├── hooks/                   # Özel kancalar (useAnalytics)
-│   ├── pages/
-│   │   └── pharmacy/            # Ana sayfa ve eczane listeleme mantığı
-│   ├── services/                # izmir-open-data-js SDK entegrasyonu
-│   ├── types/                   # TypeScript veri arayüzleri
-│   └── utils/                   # Tarih ve dışa aktarım yardımcı fonksiyonları
-├── .editorconfig                # Evrensel düzenleyici kuralları
-├── .env.example                 # Ortam değişkenleri şablonu
-├── .gitattributes               # Çapraz platform satır sonu denetimi
-├── .gitignore                   # Git takip dışı dosyalar listesi
-├── .markdownlint.json           # Dokümantasyon biçim kuralları
-├── .npmrc                       # Paket yöneticisi kuralları
-├── .release-please-manifest.json # Release Please sürüm takibi
-├── CONTRIBUTING.md              # Katkıda bulunma rehberi
-├── LICENSE                      # Apache 2.0 lisans metni
-├── Makefile                     # Geliştirme ve derleme komutları
-├── package.json                 # Bağımlılıklar ve npm scriptleri
-├── README.md                    # Proje ana belgelendirmesi
-├── release-please-config.json   # Release Please yapılandırması
-├── ROADMAP.md                   # Sürüm ve geliştirme planı
-├── SECURITY.md                  # Güvenlik politikası ve SLA
-├── tsconfig.json                # TypeScript derleme ayarları
-└── vite.config.ts               # Vite ve PWA eklenti yapılandırması
+```bash
+git clone https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi.git
+cd izmir-nobetci-eczane-haritasi
+npm install
+npm run dev
 ```
 
----
+Uygulama `http://localhost:5173` adresinde açılır.
 
-## SDK Entegrasyonu
+| Komut | İşlev |
+| :--- | :--- |
+| `npm run dev` | Geliştirme sunucusunu başlatır |
+| `npm run lint` | ESLint denetimini çalıştırır |
+| `npm run test` | Birim testlerini çalıştırır |
+| `npm run build` | Tip denetimi yapar ve `dist/` klasörünü üretir |
+| `npm run preview` | Üretim derlemesini yerelde sunar |
 
-Proje, İzmir Büyükşehir Belediyesi Açık Veri Portalı API çağrılarını yönetmek için `izmir-open-data-js` paketini kullanır.
+CARTO altlıklarını kullanmak isterseniz `.env.example` dosyasını `.env` olarak kopyalayın ve `VITE_CARTO_API_KEY` değerini girin. Değer boşsa OpenStreetMap kullanılır.
 
-```typescript
-import { IzmirAPI } from "izmir-open-data-js";
+## Nasıl çalışır
 
-const api = new IzmirAPI();
-
-// İzmir genelindeki güncel nöbetçi eczaneleri çeker
-const nobetciEczaneler = await api.eczaneler.getNobetciList();
-console.log(`Aktif nöbetçi eczane sayısı: ${nobetciEczaneler.length}`);
+```mermaid
+flowchart LR
+    API["İzmir BŞB açık veri servisi"] --> SDK["izmir-open-data-js"]
+    SDK --> Q["TanStack Query"]
+    Q --> F["Arama süzgeci"]
+    F --> L["Eczane listesi"]
+    F --> M["Leaflet haritası"]
+    F --> E["Dışa aktarma"]
+    G["Tarayıcı konumu"] --> M
 ```
 
----
+Projenin kendi sunucusu yoktur. Tarayıcı veriyi doğrudan açık veri servisinden alır ve yanıtı bellekte 15 dakika güncel sayar. Ayrıntılar [mimari belgesindedir](docs/architecture.md).
 
-## Teknik SSS
+## Gizlilik
 
-#### Veriler hangi kaynaktan ve hangi sıklıkla güncellenir?
-Veriler İzmir Büyükşehir Belediyesi Açık Veri Portalı üzerinden anlık olarak çekilir. Nöbetçi listesi her gün saat 18:00 itibarıyla güncellenir. İstemci tarafında `TanStack Query` 15 dakikalık bir önbellek süresi uygular.
+- Koordinatlarınız yalnızca haritayı ortalamak için tarayıcıda kullanılır. Uygulama bunları bir sunucuya göndermez.
+- Harita görüntüleri OpenStreetMap veya CARTO sunucularından yüklenir. Bu servisler IP adresinizi ve baktığınız harita bölgesini görür.
+- Kullanım ölçümü Plausible ile yapılır. Görüntülenen, aranan veya haritada açılan eczanenin adı olay verisine eklenir.
 
-#### İnternet bağlantısı kesildiğinde uygulama çalışır mı?
-PWA servis işçisi arayüz kabuğunu çevrimdışı önbelleğe alır. Kullanıcı daha önce yüklenmiş harita görüntüsünü ve indirilen statik HTML veya JSON verilerini internetsiz ortamda görüntüleyebilir.
+## Bilinen sınırlar
 
-#### Uygulama kullanıcı konumu veya çerez verisi toplar mı?
-Kullanıcının kesin koordinatları yalnızca tarayıcı üzerinde en yakın eczaneyi hesaplamak için kullanılır. Sunucuya konum kaydı aktarılmaz. Analitik takibi gizlilik odaklı ve çerezsiz Plausible altyapısı üzerinden yürütülür.
+- Liste, veri kaynağının sırasını izler. Mesafeye göre sıralama yoktur.
+- Uygulama kabuğu çevrimdışı açılabilir. Eczane listesi ve harita görüntüleri internet bağlantısı ister.
+- İndirilen HTML haritası Leaflet'i ve harita görüntülerini internetten yükler.
 
----
+## Belgeler
 
-## Katkıda Bulunma ve Yönetişim
+| Belge | İçerik |
+| :--- | :--- |
+| [Mimari](docs/architecture.md) | Veri akışı, durum yönetimi ve klasör yapısı |
+| [Veri ve dışa aktarma](docs/data.md) | Eczane alanları, dosya biçimleri ve SDK örneği |
+| [Yayınlama](docs/deployment.md) | GitHub Pages, sürümler ve alan adı |
+| [Yol haritası](ROADMAP.md) | Yayımlanan sürümler ve planlanan işler |
+| [Değişiklik günlüğü](CHANGELOG.md) | Sürüm notları |
 
-Projeye katkı sunmak için lütfen [CONTRIBUTING.md](CONTRIBUTING.md) belgesini inceleyin. Topluluk standartları ve davranış kuralları için [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) belgesi geçerlidir. Değişiklik önerileri için [Pull Request Şablonu](.github/PULL_REQUEST_TEMPLATE/pull_request_template.md) ve hata bildirimleri için [Hata Raporu Şablonu](.github/ISSUE_TEMPLATE/bug_report.yml) kullanılmalıdır.
+## Katkı ve destek
 
-Güvenlik açıkları için [SECURITY.md](SECURITY.md) dosyasındaki özel bildirim kanallarını takip ediniz.
-
-Gelecek sürüm hedefleri [ROADMAP.md](ROADMAP.md) dosyasında listelenmiştir.
-
----
+- Kod veya belge katkısı için [CONTRIBUTING.md](CONTRIBUTING.md) adımlarını izleyin.
+- Hata ve öneriler için [issue açın](https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/issues/new/choose).
+- Güvenlik açıklarını herkese açık issue yerine [SECURITY.md](SECURITY.md) içindeki kanaldan bildirin.
+- Topluluk kuralları [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) belgesindedir.
 
 ## Lisans
 
-Bu proje [Apache License 2.0](LICENSE) kapsamında açık kaynak olarak yayımlanmıştır.
+Kaynak kod [Apache License 2.0](LICENSE) ile sunulur. Eczane verisi İzmir Büyükşehir Belediyesi'ne, harita verisi [OpenStreetMap katkıcılarına](https://www.openstreetmap.org/copyright) aittir.

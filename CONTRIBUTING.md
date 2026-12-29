@@ -17,20 +17,23 @@ Bu rehber, **İzmir Nöbetçi Eczane Haritası** projesine katkıda bulunmak ist
 
 ## Geliştirme Ortamı Kurulumu
 
-Projeyi yerel makinenizde çalıştırmak için Node.js 20+ gereklidir.
+Projeyi yerel makinenizde çalıştırmak için Node.js 22.12 veya üstü gereklidir.
 
 1. Depoyu forklayın ve yerel ortamınıza klonlayın:
+
    ```bash
    git clone https://github.com/KULLANICI_ADINIZ/izmir-nobetci-eczane-haritasi.git
    cd izmir-nobetci-eczane-haritasi
    ```
 
 2. Bağımlılıkları yükleyin:
+
    ```bash
    npm install
    ```
 
 3. Geliştirme sunucusunu başlatın:
+
    ```bash
    npm run dev
    ```
@@ -73,25 +76,33 @@ Format: `<tür>(<kapsam>): <kısa açıklama>`
 Bir Pull Request açmadan önce yerel ortamınızda aşağıdaki doğrulama komutlarının hatasız geçtiğinden emin olun:
 
 ```bash
-# Tip doğrulaması
-npm run type-check
+# Kod kalitesi
+npm run lint
 
-# Üretim paketi derlemesi
+# Birim testleri
+npm run test
+
+# Tip denetimi ve üretim derlemesi
 npm run build
 ```
+
+Arayüz değişikliklerinde uygulamayı açık ve koyu temada, masaüstü ve telefon genişliğinde kontrol edin. Pull request açıklamasına ekran görüntüsü ekleyin.
 
 ---
 
 ## Pull Request Süreci
 
 1. Yeni bir çalışma dalı oluşturun:
+
    ```bash
    git checkout -b feature/kullanici-konum-takibi
    ```
+
 2. Değişiklikleri Conventional Commit kurallarına uygun olarak kaydedin.
-3. Yerel doğrulama komutlarını çalıştırın (`npm run type-check && npm run build`).
+3. Yerel doğrulama komutlarını çalıştırın (`npm run lint && npm run test && npm run build`).
 4. Dalınızı uzak depoya gönderin ve `main` dalına yönelik bir Pull Request açın.
 5. Açılan PR şablonundaki alanları doldurun ve ilgili Issue numarasını bağlayın (`Closes #12`).
+6. Depo sahibiyseniz ve inceleme bekliyorsanız pull request'i taslak olarak açın. Nedeni [yayınlama belgesinde](docs/deployment.md#pull-request-birleştirme) açıklanır.
 
 ---
 

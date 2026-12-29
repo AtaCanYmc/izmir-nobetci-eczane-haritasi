@@ -28,7 +28,7 @@ lint-fix: ## ESLint ile otomatik duzeltilebilir hatalari onarir
 preview: ## Uretim derlemesini yerel ortamda onizler
 	npm run preview
 
-check: type-check test build ## CI oncesi tip kontrolu, birim testleri ve build dogrulamasini calistirir
+check: lint test build ## CI oncesi lint, birim testleri ve build dogrulamasini calistirir
 
 clean: ## Derleme ciktilarini (dist) temizler
 	rm -rf dist
