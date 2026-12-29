@@ -87,16 +87,10 @@ CARTO altlıklarını kullanmak isterseniz `.env.example` dosyasını `.env` ola
 
 ## Nasıl çalışır
 
-```mermaid
-flowchart LR
-    API["İzmir BŞB açık veri servisi"] --> SDK["izmir-open-data-js"]
-    SDK --> Q["TanStack Query"]
-    Q --> F["Arama süzgeci"]
-    F --> L["Eczane listesi"]
-    F --> M["Leaflet haritası"]
-    F --> E["Dışa aktarma"]
-    G["Tarayıcı konumu"] --> M
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/veri-akisi-koyu.svg" />
+  <img src="docs/diagrams/veri-akisi-acik.svg" alt="Veri akışı: açık veri servisi, izmir-open-data-js, TanStack Query ve arama süzgeci; ardından eczane listesi, dışa aktarma ve harita. Tarayıcı konumu yalnızca haritaya gider." width="880" />
+</picture>
 
 Projenin kendi sunucusu yoktur. Tarayıcı veriyi doğrudan açık veri servisinden alır ve yanıtı bellekte 15 dakika güncel sayar. Ayrıntılar [mimari belgesindedir](docs/architecture.md).
 
