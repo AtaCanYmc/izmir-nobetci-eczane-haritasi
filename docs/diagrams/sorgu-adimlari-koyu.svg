@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="428" viewBox="0 0 880 428" role="img" aria-labelledby="sorgu-adimlari-koyu-title sorgu-adimlari-koyu-desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="sorgu-adimlari-koyu-title">Nöbetçi eczane sorgusunun adımları</title>
+  <desc id="sorgu-adimlari-koyu-desc">İstek sayfadan TanStack Query ve SDK üzerinden açık veri servisine gider; kayıtlar aynı yoldan döner ve sayfa süzülmüş listeyle haritayı gösterir.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8b5c7"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f87171"/></marker>
+  </defs>
+  <rect width="880" height="428" rx="8" fill="#0f172a"/>
+  <line x1="96" y1="64" x2="96" y2="412" stroke="#64748b" stroke-dasharray="3,3"/>
+  <line x1="268" y1="64" x2="268" y2="412" stroke="#64748b" stroke-dasharray="3,3"/>
+  <line x1="440" y1="64" x2="440" y2="412" stroke="#64748b" stroke-dasharray="3,3"/>
+  <line x1="612" y1="64" x2="612" y2="412" stroke="#64748b" stroke-dasharray="3,3"/>
+  <line x1="784" y1="64" x2="784" y2="412" stroke="#64748b" stroke-dasharray="3,3"/>
+  <rect x="264" y="104" width="8" height="280" fill="#1e293b" stroke="#64748b"/>
+  <rect x="436" y="144" width="8" height="200" fill="#1e293b" stroke="#64748b"/>
+  <rect x="608" y="184" width="8" height="120" fill="#1e293b" stroke="#64748b"/>
+  <rect x="780" y="224" width="8" height="40" fill="#1e293b" stroke="#64748b"/>
+  <path d="M 96,104 H 264" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="182" y="95" fill="#f1f5f9" font-size="13" text-anchor="middle">Sayfayı açar</text>
+  <path d="M 272,144 H 436" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="354" y="135" fill="#f1f5f9" font-size="12" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">nobetciEczaneler</text>
+  <path d="M 444,184 H 608" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="526" y="175" fill="#f1f5f9" font-size="12" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">getNobetciList()</text>
+  <path d="M 616,224 H 780" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="698" y="215" fill="#f1f5f9" font-size="13" text-anchor="middle">HTTP isteği</text>
+  <path d="M 780,264 H 616" fill="none" stroke="#a8b5c7" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="698" y="255" fill="#f1f5f9" font-size="13" text-anchor="middle">Eczane kayıtları</text>
+  <path d="M 608,304 H 444" fill="none" stroke="#a8b5c7" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="526" y="295" fill="#f1f5f9" font-size="12" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Eczane[]</text>
+  <path d="M 436,344 H 272" fill="none" stroke="#a8b5c7" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <text x="354" y="335" fill="#f1f5f9" font-size="13" text-anchor="middle">Liste veya hata</text>
+  <path d="M 264,384 H 96" fill="none" stroke="#f87171" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+  <text x="182" y="375" fill="#f87171" font-size="13" text-anchor="middle">Süzülmüş liste, harita</text>
+  <rect x="24" y="20" width="144" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="96" y="47" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Kullanıcı</text>
+  <rect x="196" y="20" width="144" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="268" y="47" fill="#f1f5f9" font-size="11.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">usePharmacyPage</text>
+  <rect x="368" y="20" width="144" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="440" y="47" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">TanStack Query</text>
+  <rect x="540" y="20" width="144" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="612" y="47" fill="#f1f5f9" font-size="11.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">izmir-open-data-js</text>
+  <rect x="712" y="20" width="144" height="44" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="784" y="47" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Açık veri servisi</text>
+</svg>

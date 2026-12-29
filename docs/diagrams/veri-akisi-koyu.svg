@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="312" viewBox="0 0 884 312" role="img" aria-labelledby="veri-akisi-koyu-title veri-akisi-koyu-desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="veri-akisi-koyu-title">Eczane verisinin akışı</title>
+  <desc id="veri-akisi-koyu-desc">Tarayıcı, veriyi SDK ile açık veri servisinden alır; önbellek ve arama süzgecinden geçen kayıtlar listeyi, haritayı ve dışa aktarmayı besler, konum izni varsa harita ortalanır.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a8b5c7"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f87171"/></marker>
+  </defs>
+  <rect width="884" height="312" rx="8" fill="#0f172a"/>
+  <rect x="188" y="12" width="684" height="288" rx="8" fill="#131e33" stroke="#64748b" stroke-opacity="0.6"/>
+  <text x="204" y="36" fill="#a8b5c7" font-size="13" font-weight="600">Kullanıcının tarayıcısı</text>
+  <path d="M 164,162 H 204" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 340,162 H 376" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 512,162 H 548" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 684,147 H 694 Q 702,147 702,139 V 82 Q 702,74 710,74 H 720" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 684,162 H 720" fill="none" stroke="#a8b5c7" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <path d="M 684,177 H 694 Q 702,177 702,185 V 232 Q 702,240 710,240 H 720" fill="none" stroke="#f87171" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <path d="M 684,260 H 720" fill="none" stroke="#a8b5c7" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+  <rect x="28" y="132" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="96" y="159" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Açık veri servisi</text>
+  <text x="96" y="178" fill="#a8b5c7" font-size="12" text-anchor="middle">İzmir BŞB</text>
+  <rect x="204" y="132" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="272" y="159" fill="#f1f5f9" font-size="11.5" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">izmir-open-data-js</text>
+  <text x="272" y="178" fill="#a8b5c7" font-size="12" text-anchor="middle">SDK</text>
+  <rect x="376" y="132" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="444" y="159" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">TanStack Query</text>
+  <text x="444" y="178" fill="#a8b5c7" font-size="12" text-anchor="middle">15 dk güncel sayar</text>
+  <rect x="548" y="132" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="616" y="159" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Arama süzgeci</text>
+  <text x="616" y="178" fill="#a8b5c7" font-size="12" text-anchor="middle">ad ve bölge</text>
+  <rect x="720" y="44" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="788" y="79" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Eczane listesi</text>
+  <rect x="720" y="132" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="788" y="159" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Dışa aktarma</text>
+  <text x="788" y="178" fill="#a8b5c7" font-size="12" text-anchor="middle">5 dosya biçimi</text>
+  <rect x="720" y="220" width="136" height="60" rx="6" fill="#3a1d26" stroke="#f87171" stroke-width="1.5"/>
+  <text x="788" y="247" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Harita</text>
+  <text x="788" y="266" fill="#a8b5c7" font-size="12" text-anchor="middle">Leaflet</text>
+  <rect x="548" y="220" width="136" height="60" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="616" y="247" fill="#f1f5f9" font-size="14" font-weight="600" text-anchor="middle">Tarayıcı konumu</text>
+  <text x="616" y="266" fill="#a8b5c7" font-size="12" text-anchor="middle">izin verilirse</text>
+</svg>

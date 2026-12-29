@@ -6,22 +6,10 @@ Uygulama tek sayfalık bir React istemcisidir. Projeye ait bir arka uç veya ver
 
 ## Veri akışı
 
-```mermaid
-sequenceDiagram
-    participant U as Kullanıcı
-    participant P as usePharmacyPage
-    participant Q as TanStack Query
-    participant S as izmir-open-data-js
-    participant A as Açık veri servisi
-    U->>P: Sayfayı açar
-    P->>Q: nobetciEczaneler sorgusu
-    Q->>S: getNobetciList()
-    S->>A: HTTP isteği
-    A-->>S: Eczane kayıtları
-    S-->>Q: Eczane[]
-    Q-->>P: Liste veya hata durumu
-    P-->>U: Süzülmüş liste ve harita
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/sorgu-adimlari-koyu.svg" />
+  <img src="diagrams/sorgu-adimlari-acik.svg" alt="Sorgu sırası: kullanıcı, usePharmacyPage, TanStack Query, izmir-open-data-js ve açık veri servisi. Yanıt aynı yoldan geri döner ve kullanıcı süzülmüş liste ile haritayı görür." width="880" />
+</picture>
 
 Sorgunun `staleTime` ve `gcTime` değerleri 15 dakikadır. Önbellek yalnızca bellektedir, bu nedenle sayfa yenilendiğinde veri yeniden istenir.
 
