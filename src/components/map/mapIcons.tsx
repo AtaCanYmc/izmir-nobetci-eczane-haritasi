@@ -1,24 +1,20 @@
 import L from "leaflet";
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-const DefaultIcon = L.icon({
-    iconUrl: markerIcon,
-    shadowUrl: markerShadow,
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-});
+// Eczane tabelasındaki "E" işaretini taşıyan harita iğnesi.
+// PNG dışa aktarımı <svg> öğelerini atladığı için data URI olarak <img> içinde çizilir.
+const createPinIcon = (fill: string, width: number, height: number) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 28 36"><path d="M4 1h20a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3h-5l-5 8-5-8H4a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" fill="${fill}" stroke="#fff" stroke-width="2"/><path d="M9 7h11v3.6h-6.8v1.7h6v3.4h-6v1.7H20V21H9z" fill="#fff"/></svg>`;
 
-const SelectedIcon = L.icon({
-    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-    shadowUrl: markerShadow,
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-});
+    return L.icon({
+        iconUrl: `data:image/svg+xml,${encodeURIComponent(svg)}`,
+        iconSize: [width, height],
+        iconAnchor: [width / 2, height],
+        popupAnchor: [0, -height],
+    });
+};
+
+const DefaultIcon = createPinIcon('#b91c1c', 28, 36);
+const SelectedIcon = createPinIcon('#0f172a', 38, 49);
 
 const userIcon = L.divIcon({
     className: 'user-location-marker',

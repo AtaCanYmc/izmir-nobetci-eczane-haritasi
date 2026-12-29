@@ -16,7 +16,7 @@ const Footer = () => {
                 className="w-full py-2.5 min-h-[44px] flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 transition-colors"
             >
                 {isExpanded ? <ChevronDown size={20}/> : <ChevronUp size={20}/>}
-                <span className="text-[10px] uppercase font-bold tracking-widest ml-2">
+                <span className="text-sm font-semibold ml-2">
                     {isExpanded ? 'Gizle' : 'Hakkında'}
                 </span>
             </button>
@@ -24,25 +24,24 @@ const Footer = () => {
             {/* Açılır Panel */}
             <div className={`
                 overflow-x-hidden transition-all duration-300 ease-in-out
-                ${isExpanded ? 'max-h-150 opacity-100' : 'max-h-0 opacity-0'}
+                ${isExpanded ? 'max-h-150 opacity-100' : 'max-h-0 opacity-0 invisible'}
             `}>
                 <div className="p-6 pt-2 flex flex-col gap-4">
                     {/* Proje Bilgisi */}
                     <div>
-                        <h3 className="text-[13px] text-red-600 dark:text-red-400 font-semibold tracking-wide mb-1">İzmir Eczane Haritası</h3>
-                        <p className="text-xs text-slate-700 dark:text-slate-300 font-medium tracking-wide leading-relaxed">
-                            İzmir genelindeki nöbetçi eczaneleri en hızlı ve güncel şekilde bulmanız için geliştirilmiş bir
-                            açık kaynak projesidir.
+                        <h3 className="text-sm text-slate-900 dark:text-white font-bold mb-1">İzmir Nöbetçi Eczane Haritası</h3>
+                        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                            İzmir genelindeki nöbetçi eczaneleri tek haritada gösteren açık kaynak bir projedir.
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 italic">Not: Bu uygulama resmi bir kurum kuruluşu değildir. Verilerdeki anlık
-                            değişikliklerden dolayı eczane ile iletişime geçilmesi önerilir.
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">Resmi bir kurum uygulaması değildir. Yola çıkmadan önce eczaneyi arayıp nöbetçi
+                            olduğunu doğrulayın.
                         </p>
                     </div>
 
                     {/* Veri Kaynağı */}
                     <div>
-                        <h3 className="text-[13px] text-red-600 dark:text-red-400 font-semibold tracking-wide mb-1">Veri Kaynağı</h3>
-                        <p className="text-xs text-slate-700 dark:text-slate-300 font-medium tracking-wide mb-1">Eczane verileri her gün otomatik olarak güncellenmektedir.</p>
+                        <h3 className="text-sm text-slate-900 dark:text-white font-bold mb-1">Veri Kaynağı</h3>
+                        <p className="text-sm text-slate-700 dark:text-slate-300 mb-1">Liste, sayfa açıldığında belediyenin açık veri servisinden alınır.</p>
                         <a
                             href="https://acikveri.bizizmir.com"
                             target="_blank"
@@ -55,7 +54,7 @@ const Footer = () => {
 
                     {/* Geliştirici Bilgisi */}
                     <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 mt-2">
-                        <span className="text-[10px] font-semibold tracking-wide uppercase">Geliştirici:</span>
+                        <span className="text-sm">Geliştirici:</span>
                         <a
                             href="https://github.com/AtaCanYmc"
                             target="_blank"

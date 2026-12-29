@@ -22,7 +22,8 @@
 
 ```bash
 # Yerel test ve build komutları
-npm run type-check
+npm run lint
+npm run test
 npm run build
 ```
 
