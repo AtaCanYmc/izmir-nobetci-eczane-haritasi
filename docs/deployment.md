@@ -18,7 +18,7 @@ npm run preview
 ## Pull request birleştirme
 
 > [!WARNING]
-> `owner-auto-merge.yml`, depo sahibinin açtığı pull request'leri onaylar ve otomatik birleştirmeyi başlatır. `main` dalında zorunlu denetim tanımlı değilse birleştirme CI sonucunu beklemez ve site yayınlanır. İnceleme istiyorsanız pull request'i taslak olarak açın.
+> `owner-auto-merge.yml`, depo sahibinin açtığı pull request'leri onaylar ve otomatik birleştirmeyi başlatır. `main` dalında zorunlu denetim tanımlı değilse birleştirme CI sonucunu beklemez ve site yayınlanır. İnceleme istiyorsanız pull request'i taslak olarak açın. İş akışı taslakları atlar.
 
 ## Sürümler
 
