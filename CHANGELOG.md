@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.0](https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/compare/izmir-nobetci-eczane-haritasi-v1.2.0...izmir-nobetci-eczane-haritasi-v1.3.0) (2026-12-29)
+
+
+### Features
+
+* **ui:** redesign map interface and fix png export, search and location warning ([03f9266](https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/commit/03f926631833fd60654a551d23e5db854f10e0bb))
+* **ui:** refresh site, readme and documentation ([5b50b04](https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/commit/5b50b04709e33bbb822f451640c126a95e629e42))
+
 ## [1.2.0](https://github.com/AtaCanYmc/izmir-nobetci-eczane-haritasi/compare/izmir-nobetci-eczane-haritasi-v1.1.0...izmir-nobetci-eczane-haritasi-v1.2.0) (2026-11-22)
 
 
