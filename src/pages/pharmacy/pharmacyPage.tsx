@@ -3,7 +3,6 @@ import logo from '../../assets/eczane_logo.jpg';
 import {Menu, ChevronLeft, MapPinOff, X, Moon, Sun, Code, Download} from 'lucide-react';
 import {Toaster, toast} from 'react-hot-toast';
 import Footer from "../../components/footer/footer.tsx";
-import {Helmet} from 'react-helmet-async';
 import usePharmacyPage from "./usePharmacyPage.ts";
 import { PharmacyDetailsCard } from "../../components/map/PharmacyDetailsCard.tsx";
 import { DeveloperDocsModal } from "../../components/DeveloperDocsModal.tsx";
@@ -17,9 +16,10 @@ import {
     isMigrationBannerDismissed,
     dismissMigrationBanner
 } from "../../utils/migrationUtils.ts";
-import html2canvas from 'html2canvas';
+import html2canvas from 'html2canvas-pro';
 import { useRef, useState } from "react";
 import { useTheme } from "../../contexts/ThemeContext.tsx";
+import { formatPhone } from "../../utils/textUtils.ts";
 import { useAnalytics } from "../../hooks/useAnalytics.ts";
 
 const PharmacyPage = () => {
@@ -127,9 +127,9 @@ const PharmacyPage = () => {
 
         return (
             <div
-                className={`absolute ${topPosition} left-4 right-4 md:left-auto md:right-8 md:w-80 z-[2000] animate-in fade-in slide-from-top-4 transition-all duration-300`}>
+                className={`${isSidebarOpen ? 'hidden md:block' : ''} absolute ${topPosition} left-4 right-4 md:left-auto md:right-8 md:w-80 z-[2000] animate-in fade-in slide-from-top-4 transition-all duration-300`}>
                 <div
-                    className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-5 rounded-[2rem] shadow-2xl border border-red-100 dark:border-red-900 relative group">
+                    className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 relative group">
                     <button
                         type="button"
                         onClick={() => setShowLocationWarning(false)}
@@ -144,18 +144,18 @@ const PharmacyPage = () => {
                             <MapPinOff size={24}/>
                         </div>
                         <div className="flex-1">
-                            <h4 className="font-bold text-slate-900 dark:text-white text-sm">Konum Erişimi Kapalı</h4>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                                Size en yakın eczaneleri göstermemiz için konum izni vermeniz gerekiyor.
+                            <h2 className="font-bold text-slate-900 dark:text-white text-base">Konum erişimi kapalı</h2>
+                            <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                                İzin verirseniz harita bulunduğunuz yere odaklanır. Liste izinsiz de çalışır.
                             </p>
                         </div>
                     </div>
 
-                    <div className="mt-4 p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl">
-                        <p className="text-[10px] text-slate-600 dark:text-slate-300 font-semibold mb-2 uppercase tracking-wider">
-                            iPhone (Safari) için:
+                    <div className="mt-3">
+                        <p className="text-sm text-slate-700 dark:text-slate-200 font-semibold mb-1">
+                            iPhone Safari
                         </p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
+                        <p className="text-sm text-slate-600 dark:text-slate-300">
                             Adres çubuğundaki <span className="font-bold">"AA"</span> veya <span
                             className="font-bold">"Kilit"</span> ikonuna basıp <span className="font-bold">"Web Sitesi Ayarları"</span> kısmından
                             Konum'a "İzin Ver" demelisiniz.
@@ -165,79 +165,75 @@ const PharmacyPage = () => {
                     <button
                         type="button"
                         onClick={() => handleRetryLocationPermission()}
-                        className="w-full mt-3 py-2.5 text-xs font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors min-h-[44px] flex items-center justify-center"
+                        className="w-full mt-3 py-2.5 text-sm font-bold text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors min-h-[44px] flex items-center justify-center"
                     >
-                        Ayarları Tamamladım, Tekrar Dene
+                        Tekrar dene
                     </button>
                 </div>
             </div>
         );
     };
 
-    const getIconAndTitle = () => {
-        return (
-            <div className="flex flex-row items-center justify-between">
-                <div className="text-left ml-1">
-                    <h1 className="text-2xl font-black text-red-600 tracking-tighter">
-                        İZMİR ECZANE
-                    </h1>
-                    <p className="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-[0.2em] mt-1">
-                        Nöbetçi Eczane Listesi
-                    </p>
-                </div>
-                <div className="flex items-center gap-1">
-                    <button 
-                        type="button"
-                        onClick={() => {
-                            setIsDownloadOpen(true);
-                            trackEvent('open_download_modal');
-                        }}
-                        aria-label="Verileri ve haritayı dışa aktar"
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
-                        title="İndir / Dışa Aktar"
-                    >
-                        <Download size={20} />
-                    </button>
-                    <button 
-                        type="button"
-                        onClick={() => {
-                            setIsDocsOpen(true);
-                            trackEvent('open_dev_docs');
-                        }}
-                        aria-label="Geliştirici dokümantasyonunu aç"
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
-                        title="Geliştiriciler İçin"
-                    >
-                        <Code size={20} />
-                    </button>
-                    <button 
-                        type="button"
-                        onClick={toggleTheme}
-                        aria-label={theme === 'dark' ? "Aydınlık temaya geç" : "Karanlık temaya geç"}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors"
-                        title="Temayı Değiştir"
-                    >
-                        {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-                    </button>
-                    <img src={logo} alt="İzmir Nöbetçi Eczane Logosu" className="w-10 h-10 rounded-xl hidden sm:block"/>
-                </div>
-            </div>
-        );
-    };
+    const listStatus = loading
+        ? 'Liste yükleniyor'
+        : isError
+            ? 'Liste alınamadı'
+            : `${eczaneler.length} eczane listeleniyor`;
+
+    const signButtonClass = 'min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-white hover:bg-red-900 transition-colors';
 
     const getAsideHeader = () => (
-        <div className="p-6 border-b border-slate-50 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
-            {getIconAndTitle()}
+        <div className="pharmacy-sign bg-red-700 dark:bg-red-800 text-white p-4">
+            <div className="flex items-center gap-3">
+                <img src={logo} alt="" className="w-12 h-12 rounded-lg shrink-0"/>
+                <div className="flex-1 min-w-0">
+                    <h1 className="text-lg font-bold leading-tight">İzmir Nöbetçi Eczane</h1>
+                    <p aria-live="polite" className="text-sm text-red-50 tabular-nums">{listStatus}</p>
+                </div>
+                <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={theme === 'dark' ? "Aydınlık temaya geç" : "Karanlık temaya geç"}
+                    title="Temayı değiştir"
+                    className={signButtonClass}
+                >
+                    {theme === 'dark' ? <Sun size={20}/> : <Moon size={20}/>}
+                </button>
+            </div>
 
-            <div className="mt-6">
+            <div className="mt-4 flex items-center gap-1">
                 <input
-                    type="text"
-                    aria-label="Eczane veya ilçe ara"
-                    placeholder="Eczane veya ilçe ara..."
-                    className="w-full px-4 py-3 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm focus:ring-2 focus:ring-red-500 outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
+                    type="search"
+                    aria-label="Eczane veya bölge ara"
+                    placeholder="Ad veya bölge ara"
+                    className="flex-1 min-w-0 min-h-[44px] px-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg text-base placeholder:text-slate-500 dark:placeholder:text-slate-400"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
+                <button
+                    type="button"
+                    onClick={() => {
+                        setIsDownloadOpen(true);
+                        trackEvent('open_download_modal');
+                    }}
+                    aria-label="Verileri ve haritayı dışa aktar"
+                    title="Dışa aktar"
+                    className={signButtonClass}
+                >
+                    <Download size={20}/>
+                </button>
+                <button
+                    type="button"
+                    onClick={() => {
+                        setIsDocsOpen(true);
+                        trackEvent('open_dev_docs');
+                    }}
+                    aria-label="Geliştirici dokümantasyonunu aç"
+                    title="Geliştiriciler için"
+                    className={signButtonClass}
+                >
+                    <Code size={20}/>
+                </button>
             </div>
         </div>
     );
@@ -249,7 +245,7 @@ const PharmacyPage = () => {
                     type="button"
                     onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                     aria-label={isSidebarOpen ? "Menüyü kapat" : "Eczane listesini aç"}
-                    className="md:hidden absolute top-4 right-4 z-[9999] bg-white dark:bg-slate-900 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 text-red-600 transition-colors"
+                    className="md:hidden absolute top-4 right-4 z-[9999] bg-white dark:bg-slate-900 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-lg shadow-md border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white transition-colors"
                 >
                     <Menu size={24}/>
                 </button>
@@ -261,7 +257,7 @@ const PharmacyPage = () => {
                 type="button"
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 aria-label={isSidebarOpen ? "Menüyü gizle" : "Menüyü genişlet"}
-                className={`absolute z-[1002] bg-white dark:bg-slate-900 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 text-red-600 transition-all duration-300 ${
+                className={`absolute z-[1002] bg-white dark:bg-slate-900 min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 rounded-lg shadow-md border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white transition-all duration-300 ${
                     isMigrationActive && isMigrationBannerVisible ? 'top-14' : 'top-4'
                 } ${
                     isSidebarOpen ? 'left-[390px]' : 'left-4'
@@ -273,19 +269,19 @@ const PharmacyPage = () => {
     };
 
     const getAsideEczaneList = () => (
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/30 dark:bg-slate-900/50 transition-colors no-scrollbar">
+        <div className="flex-1 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800 transition-colors">
             {loading ? (
-                <div className="flex flex-col items-center justify-center h-40 text-slate-400 dark:text-slate-500 animate-pulse italic">
-                    Yükleniyor...
+                <div className="flex flex-col items-center justify-center h-40 text-slate-400 dark:text-slate-500 ">
+                    Nöbetçi eczaneler yükleniyor
                 </div>
             ) : isError ? (
-                <div className="flex flex-col items-center justify-center h-40 text-red-500 text-center px-4">
-                    <p className="font-bold">Veri bulunamadı veya servis geçici olarak kapalı.</p>
-                    <p className="text-xs text-red-400 mt-2">Lütfen daha sonra tekrar deneyin.</p>
+                <div className="flex flex-col items-center justify-center h-40 text-red-700 dark:text-red-300 text-center px-6">
+                    <p className="font-bold">Nöbetçi eczane listesi alınamadı.</p>
+                    <p className="text-sm mt-2">Bağlantınızı kontrol edip sayfayı yenileyin.</p>
                 </div>
             ) : eczaneler.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-40 text-slate-400 dark:text-slate-500 text-center px-4">
-                    <p>Arama kriterlerinize uygun eczane bulunamadı.</p>
+                    <p>Aramanızla eşleşen eczane yok. Başka bir ad veya bölge deneyin.</p>
                 </div>
             ) : (
                 eczaneler.map((eczane) => (
@@ -296,20 +292,20 @@ const PharmacyPage = () => {
                             setSelectedEczane(eczane);
                             trackEvent('view_pharmacy', { pharmacy: eczane.Adi, bolge: eczane.Bolge });
                         }}
-                        className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer block ${
+                        className={`w-full text-left px-4 py-4 border-l-4 transition-colors block ${
                             selectedEczane?.Adi === eczane.Adi
-                                ? 'border-red-500 bg-white dark:bg-slate-800 shadow-md ring-1 ring-red-500/20'
-                                : 'border-transparent dark:border-slate-800 bg-white dark:bg-slate-800 hover:border-slate-200 dark:hover:border-slate-600 shadow-sm'
+                                ? 'border-l-red-700 dark:border-l-red-500 bg-red-50 dark:bg-slate-800'
+                                : 'border-l-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
                         }`}
                     >
-                        <h3 className="font-bold text-slate-800 dark:text-slate-100 tracking-tight">{eczane.Adi}</h3>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{eczane.Adres}</p>
+                        <h2 className="font-bold text-slate-900 dark:text-slate-100">{eczane.Adi}</h2>
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">{eczane.Adres}</p>
                         <div className="flex items-center justify-between mt-3">
                             <span
-                                className="text-[10px] bg-slate-100 dark:bg-slate-700 px-2.5 py-1 rounded text-slate-700 dark:text-slate-300 font-bold uppercase">
+                                className="text-sm text-slate-700 dark:text-slate-300 font-medium">
                                 {eczane.Bolge}
                             </span>
-                            <span className="text-xs text-red-600 dark:text-red-400 font-bold">{eczane.Telefon}</span>
+                            <span className="text-sm text-red-700 dark:text-red-400 font-bold tabular-nums">{formatPhone(eczane.Telefon)}</span>
                         </div>
                     </button>
                 ))
@@ -344,16 +340,6 @@ const PharmacyPage = () => {
 
     return (
         <div className="flex h-[100dvh] w-full overflow-hidden bg-white dark:bg-slate-900 relative font-sans transition-colors">
-            {/* SEO Metadata */}
-            <Helmet>
-                <title>İzmir Nöbetçi Eczaneler | Canlı Harita ve Açık Veri</title>
-                <meta name="description" content="İzmir açık verisi (izmir-open-data) ile beslenen en güncel nöbetçi eczaneler haritası. Size en yakın eczaneyi bulun, anında arayın ve yol tarifi alın." />
-                <meta name="keywords" content="izmir nöbetçi eczane, eczane haritası, nöbetçi eczaneler bugün, izmir açık veri, izmir-open-data" />
-                <link rel="canonical" href="https://izmirharitalari.atacanymc.com.tr/" />
-                <meta property="og:title" content="İzmir Nöbetçi Eczaneler | Canlı Harita" />
-                <meta property="og:description" content="İzmir'deki tüm güncel nöbetçi eczaneleri harita üzerinde görün, yol tarifi alın ve tek tıkla arayın." />
-            </Helmet>
-
             <Toaster/>
 
             {getSidebarToggleButton(false)}

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { Eczane } from "../../types/eczane.ts";
 import { openEczaneOnMap, callEczane } from "../../services/api.ts";
+import { formatPhone } from "../../utils/textUtils.ts";
 import { X } from "lucide-react";
 import { useAnalytics } from "../../hooks/useAnalytics.ts";
 
@@ -41,7 +42,7 @@ export const PharmacyDetailsCard = ({ selectedEczane, setSelectedEczane }: Pharm
         <>
             {/* Desktop Panel */}
             <div className="absolute bottom-8 right-8 z-[1000] w-80 hidden md:block animate-in fade-in slide-in-from-bottom-8">
-                <div className="bg-white dark:bg-slate-900 p-6 rounded-[2rem] shadow-2xl border border-slate-100 dark:border-slate-800 relative transition-colors">
+                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 relative transition-colors">
                     <button
                         type="button"
                         onClick={() => setSelectedEczane(null)}
@@ -52,21 +53,22 @@ export const PharmacyDetailsCard = ({ selectedEczane, setSelectedEczane }: Pharm
                     </button>
                     <div className="mb-4 pr-6">
                         <h2 className="font-bold text-xl text-slate-900 dark:text-white">{selectedEczane.Adi}</h2>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 uppercase font-bold tracking-wider">{selectedEczane.Bolge}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-semibold">{selectedEczane.Bolge}</p>
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-6 leading-relaxed italic">"{selectedEczane.Adres}"</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mb-1 leading-relaxed">{selectedEczane.Adres}</p>
+                    <p className="text-base font-bold tabular-nums text-slate-900 dark:text-white mb-5">{formatPhone(selectedEczane.Telefon)}</p>
                     <div className="flex gap-2">
                         <button
                             onClick={handleCall}
-                            className="flex-1 bg-red-600 dark:bg-red-500 text-white text-center py-3 rounded-xl font-bold text-xs hover:bg-red-700 dark:hover:bg-red-600 transition-colors"
+                            className="flex-1 bg-red-600 dark:bg-red-700 text-white text-center py-3 min-h-[44px] rounded-lg font-bold text-sm hover:bg-red-700 dark:hover:bg-red-800 transition-colors"
                         >
-                            ARA
+                            Ara
                         </button>
                         <button
                             onClick={handleDirections}
-                            className="flex-1 bg-slate-900 dark:bg-slate-700 text-white py-3 rounded-xl font-bold text-xs hover:bg-slate-800 dark:hover:bg-slate-600 transition-colors"
+                            className="flex-1 bg-slate-900 dark:bg-slate-700 text-white py-3 min-h-[44px] rounded-lg font-bold text-sm hover:bg-slate-800 dark:hover:bg-slate-600 transition-colors"
                         >
-                            YOL TARİFİ
+                            Haritada aç
                         </button>
                     </div>
                 </div>
@@ -92,23 +94,24 @@ export const PharmacyDetailsCard = ({ selectedEczane, setSelectedEczane }: Pharm
                     </button>
                     <div className="mb-4 pr-8">
                         <h2 className="font-bold text-2xl text-slate-900 dark:text-white">{selectedEczane.Adi}</h2>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 uppercase font-bold tracking-wider">{selectedEczane.Bolge}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 font-semibold">{selectedEczane.Bolge}</p>
                     </div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed italic border-l-2 border-red-500 pl-3 bg-slate-50 dark:bg-slate-800/50 p-2 rounded-r-xl">
+                    <p className="text-base text-slate-600 dark:text-slate-300 mb-1 leading-relaxed">
                         {selectedEczane.Adres}
                     </p>
+                    <p className="text-lg font-bold tabular-nums text-slate-900 dark:text-white mb-6">{formatPhone(selectedEczane.Telefon)}</p>
                     <div className="flex gap-3 mt-4 mb-2">
                         <button
                             onClick={handleCall}
-                            className="flex-1 bg-red-600 dark:bg-red-500 text-white text-center py-4 rounded-2xl font-bold text-sm shadow-lg shadow-red-600/30 active:scale-95 transition-all"
+                            className="flex-1 bg-red-600 dark:bg-red-700 text-white text-center py-4 rounded-lg font-bold text-sm active:scale-95 transition-all"
                         >
-                            HEMEN ARA
+                            Ara
                         </button>
                         <button
                             onClick={handleDirections}
-                            className="flex-1 bg-slate-900 dark:bg-slate-700 text-white py-4 rounded-2xl font-bold text-sm shadow-lg shadow-slate-900/30 active:scale-95 transition-all"
+                            className="flex-1 bg-slate-900 dark:bg-slate-700 text-white py-4 rounded-lg font-bold text-sm active:scale-95 transition-all"
                         >
-                            YOL TARİFİ AL
+                            Haritada aç
                         </button>
                     </div>
                 </div>

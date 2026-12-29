@@ -8,12 +8,13 @@ export default defineConfig({
         react(),
         VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+            includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'favicon.svg'],
             manifest: {
                 name: 'İzmir Nöbetçi Eczane Haritası',
                 short_name: 'Nöbetçi Eczane İzmir',
                 description: 'İzmir günlük nöbetçi eczane haritası.',
-                theme_color: '#ffffff',
+                lang: 'tr',
+                theme_color: '#b91c1c',
                 icons: [
                     {
                         src: 'web-app-manifest-192x192.png',
@@ -28,7 +29,7 @@ export default defineConfig({
                 ],
                 display: 'standalone',
                 background_color: '#ffffff',
-                orientation: 'portrait'
+                orientation: 'any'
             }
         })
     ],

@@ -7,6 +7,8 @@ import {formatDate} from "../../utils/dateUtils.ts";
 import MapController from "./mapController.tsx";
 import {DefaultIcon, SelectedIcon, userIcon} from "./mapIcons.tsx";
 import {callEczane, openEczaneOnMap} from "../../services/api.ts";
+import {useTheme} from "../../contexts/ThemeContext.tsx";
+import {LocateFixed} from "lucide-react";
 
 // Varsayılan ikonu ayarla
 L.Marker.prototype.options.icon = DefaultIcon;
@@ -25,9 +27,6 @@ interface PharmacyMapProps {
     onMarkerClick?: (eczane: Eczane) => void;
 }
 
-import { useTheme } from "../../contexts/ThemeContext.tsx";
-
-// (Inside PharmacyMap Component)
 export const PharmacyMap = (props: PharmacyMapProps) => {
     const { theme } = useTheme();
     const {eczaneler, selectedEczane, onMarkerClick} = props;
@@ -43,20 +42,20 @@ export const PharmacyMap = (props: PharmacyMapProps) => {
                     <button
                         type="button"
                         onClick={() => callEczane(eczane)}
-                        aria-label={`${eczane.Adi} eczanesini telefonla ara`}
-                        className="flex-1 bg-red-600 text-white text-center py-2.5 rounded-xl font-bold text-xs min-h-[38px] hover:bg-red-700 transition-colors">
-                        ARA
+                        aria-label={`${eczane.Adi} telefonla ara`}
+                        className="flex-1 bg-red-600 text-white text-center py-2.5 rounded-lg font-bold text-xs min-h-[44px] hover:bg-red-700 transition-colors">
+                        Ara
                     </button>
                     <button
                         type="button"
                         onClick={() => openEczaneOnMap(eczane)}
-                        aria-label={`${eczane.Adi} eczanesi için haritada yol tarifi al`}
-                        className="flex-1 bg-slate-900 text-white py-2.5 rounded-xl font-bold text-xs min-h-[38px] hover:bg-slate-800 transition-colors">
-                        YOL TARİFİ
+                        aria-label={`${eczane.Adi} konumunu Google Haritalar'da aç`}
+                        className="flex-1 bg-slate-900 text-white py-2.5 rounded-lg font-bold text-xs min-h-[44px] hover:bg-slate-800 transition-colors">
+                        Haritada aç
                     </button>
                 </div>
                 <div className="flex justify-between items-center text-[11px] text-slate-500">
-                    <span>📅 {formatDate(eczane.Tarih)}</span>
+                    <span>{formatDate(eczane.Tarih)}</span>
                     <span className="font-bold text-red-800 uppercase">{eczane.Bolge}</span>
                 </div>
                 {eczane.BolgeAciklama && (
@@ -86,6 +85,9 @@ export const PharmacyMap = (props: PharmacyMapProps) => {
                 key={`${eczane.Adi}-${lat}-${lng}`}
                 position={[lat, lng]}
                 icon={isSelected ? SelectedIcon : DefaultIcon}
+                title={eczane.Adi}
+                alt={eczane.Adi}
+                zIndexOffset={isSelected ? 1000 : 0}
                 eventHandlers={handlers}
             >
                 <Popup className="custom-popup">
@@ -115,20 +117,13 @@ export const PharmacyMap = (props: PharmacyMapProps) => {
                         type="button"
                         onClick={handleClick}
                         aria-label="Konumuma Dön"
-                        className="bg-white dark:bg-slate-800 min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-xl shadow-2xl border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-90 group"
+                        className="bg-white dark:bg-slate-800 min-w-[44px] min-h-[44px] flex items-center justify-center p-3 rounded-lg shadow-md border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-90 group"
                         title="Konumuma Dön"
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            className={`w-6 h-6 ${userLocation ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400 dark:text-slate-500'}`}
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            <circle cx="12" cy="12" r="3" fill="currentColor" className="opacity-20" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 2v2m0 16v2m10-10h-2M4 10H2" />
-                        </svg>
+                        <LocateFixed
+                            size={22}
+                            className={userLocation ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}
+                        />
                     </button>
                 </div>
             </div>

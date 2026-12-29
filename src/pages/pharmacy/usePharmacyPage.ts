@@ -1,6 +1,7 @@
 import {useMemo, useState, useEffect} from "react";
 import type {Eczane} from "../../types/eczane.ts";
 import {fetchNobetciEczaneler} from "../../services/api.ts";
+import {normalizeForSearch} from "../../utils/textUtils.ts";
 import toast from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 
@@ -31,12 +32,12 @@ const usePharmacyPage = () => {
         }
     }, [isError]);
 
-    const checkLocationPermission = async () => {
+    const checkLocationPermission = async (revealWarning = false) => {
         // 1. Standart Permissions API kontrolü (Chrome, Firefox, Edge)
         if (navigator.permissions && navigator.permissions.query) {
             try {
                 const result = await navigator.permissions.query({name: 'geolocation'});
-                handleStatusChange(result.state);
+                handleStatusChange(result.state, revealWarning);
                 result.onchange = () => handleStatusChange(result.state);
                 return;
             } catch (error) {
@@ -50,18 +51,19 @@ const usePharmacyPage = () => {
             () => handleStatusChange('granted'),
             (error) => {
                 if (error.code === error.PERMISSION_DENIED) {
-                    handleStatusChange('denied');
+                    handleStatusChange('denied', revealWarning);
                 }
             }
         );
     };
 
-    const handleStatusChange = (state: PermissionState) => {
+    const handleStatusChange = (state: PermissionState, revealWarning = false) => {
         setLocationStatus(state);
         if (state === 'granted') {
             setShowLocationWarning(false);
             // Sayfa yenileme döngüsüne girmemek için dikkatli olunmalı
-        } else {
+        } else if (revealWarning) {
+            // Periyodik kontrol, kullanıcının kapattığı uyarıyı yeniden açmamalı
             setShowLocationWarning(true);
         }
     };
@@ -69,7 +71,7 @@ const usePharmacyPage = () => {
     const handleRetryLocationPermission = () => {
         // Kullanıcıya konum izni vermesi için tekrar deneme fırsatı sunar
         setShowLocationWarning(false);
-        checkLocationPermission().then(r => r);
+        checkLocationPermission(true).then(r => r);
     };
 
     useEffect(() => {
@@ -83,9 +85,10 @@ const usePharmacyPage = () => {
     }, []);
 
     const filteredEczaneler = useMemo(() => {
+        const query = normalizeForSearch(searchTerm.trim());
         return eczaneler.filter(e =>
-            e.Adi.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            e.Bolge.toLowerCase().includes(searchTerm.toLowerCase())
+            normalizeForSearch(e.Adi).includes(query) ||
+            normalizeForSearch(e.Bolge).includes(query)
         );
     }, [eczaneler, searchTerm]);
 

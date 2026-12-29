@@ -27,9 +27,14 @@ button:disabled, [disabled] {
     outline-offset: 2px;
 }
 
+/* Kırmızı tabela alanında kırmızı odak çerçevesi görünmez */
+.pharmacy-sign :focus-visible {
+    outline-color: #fff;
+}
+
 /* OpenStreetMap karartma filtresi (Karanlık Mod) */
 .dark .osm-dark-tiles .leaflet-tile {
-    filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3);
+    filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.95) contrast(0.85);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -57,4 +62,12 @@ html, body, #root {
     margin: 0;
     padding: 0;
     overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
